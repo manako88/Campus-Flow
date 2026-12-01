@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="CampusFlow.Agent/CampusFlow.Agent.csproj" />
+  <Project Path="CampusFlow.Api/CampusFlow.Api.csproj" />
+  <Project Path="CampusFlow.Core/CampusFlow.Core.csproj" />
+  <Project Path="CampusFlow.Tests/CampusFlow.Tests.csproj" />
+</Solution>

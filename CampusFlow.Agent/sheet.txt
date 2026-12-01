@@ -1,0 +1,63 @@
+﻿Forward edge: Library → Computer Lab.
+Reverse edge: Computer Lab → Library.
+
+
+for case sensitive why we use ignore cases and for source destination case validation 
+becz in  dict ignore case: controls how C# searches for Dictionary keys.
+         adjacencyList.ContainsKey("library");
+C# finds "Library" because the Dictionary ignores case.
+
+but in dict
+Each Edge has its own Destination string.
+
+when you compare so e.Destination == destination
+only 
+
+in dict computer Computer are same
+ but in  string comparison both are different 
+
+
+ location means the campus building or place whose adjacent connections we want to retrieve.
+
+
+Graph contains the actual navigation logic, including Dijkstra.
+NavigationController receives the graph and calls its methods whenever a request comes in.
+The API sends the result back to the frontend.
+
+
+now we are making api stuff
+An endpoint is a specific URL where the frontend can send a request.
+like get or post words like that 
+   GET /api/navigation/shortest-path?start=Library&end=VC%20Office
+   tells the api location and destination
+
+
+
+[ApiController] enables API-specific behavior, including automatic request validation.
+[Route("api/[controller]")] creates the base URL. Since your controller is named NavigationController
+, the route becomes /api/navigation.
+
+
+Edge.Meters → distance between two connected campus locations.
+HeapItem.Distance → total tentative distance from the starting location.
+
+
+we are replacing graph.cs findshortestpath listintem to heap
+why The heap already knows which item has the smallest distance
+in list we need to use foreach loop to using if to see short distaces so its better
+
+
+  One important difference: with a heap, we may have multiple entries for the same location if a shorter route is 
+  discovered later. We'll handle those outdated entries safely.
+
+  minheap.cs
+  CampusFlow.Core
+ ├── HeapItem
+ │    ├── Location
+ │    └── Distance
+ │
+ └── MinHeap
+      ├── items
+      ├── Insert()
+      ├── ExtractMin()
+      └── Peek()

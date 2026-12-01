@@ -1,0 +1,49 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CampusFlow - Route Details</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+    <div class="wrap">
+
+        <header>
+            <h1>CampusFlow</h1>
+            <p class="sub">Your campus journey</p>
+        </header>
+
+        <section class="card">
+
+            <a href="index.html">← Back to search</a>
+            
+            <h2>Your Route</h2>
+
+            <div id="route-summary">
+                <p>From: <span id="start-location"></span></p>
+                <p>To: <span id="end-location"></span></p>
+            </div>
+            <div id="map">
+                Campus map will appear here.
+            </div>
+
+            <h2>Walking Directions</h2>
+
+            <ol id="directions" class="steps">
+            </ol>
+
+        </section>
+
+    </div>
+    <script src="js/coordinates.js"></script>
+    <script src="js/route.js"></script>
+</body>
+</html>

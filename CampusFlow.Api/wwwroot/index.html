@@ -1,0 +1,191 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UET Campus Route Finder</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="wrap">
+
+        <header>
+            <h1>UET Campus Route Finder</h1>
+            <p class="sub">Find the shortest walking route between two places on campus.</p>
+        </header>
+
+        <!-- List of all 87 places. The text boxes below use it for suggestions. -->
+        <datalist id="places">
+            <option value="Abdul Rehman Ali St">
+            <option value="Abdul Sattar Edhi Hostel">
+            <option value="Admin Block">
+            <option value="AED Institute">
+            <option value="Al-Khawarizmi Institute of Computer Science">
+            <option value="Allama Ehsan Hospital">
+            <option value="Annex C Ground">
+            <option value="Architecture Engineering Department">
+            <option value="Auditorium">
+            <option value="Bachelor Hostel">
+            <option value="Begumpura Girls Hostel">
+            <option value="bus stand">
+            <option value="Centre of Excellence in Water Resources Engineering (Gate 1)">
+            <option value="Chemical Department">
+            <option value="Choudary Tobacco and Grocers">
+            <option value="City &amp; Regional Planning Department">
+            <option value="Cricket Ground">
+            <option value="Department of Chemistry">
+            <option value="Department of Computer Engineering">
+            <option value="Department of Geological, Petroleum And Mining Engineering">
+            <option value="Department of Mechanical Engineering">
+            <option value="Department of Mechatronics and Control Engineering">
+            <option value="Department of Product &amp; Industrial Design">
+            <option value="Electrical Engineering Department">
+            <option value="Environmental &amp; Horticultural Society, UET Lahore">
+            <option value="Erozgaar Center UET">
+            <option value="Faculty Hostel">
+            <option value="Football Ground">
+            <option value="Girls Hostel">
+            <option value="Girls Student Center">
+            <option value="Govt Comprehensive Higher Secondary School">
+            <option value="Graveyard">
+            <option value="HUTIC KICS UET Lahore">
+            <option value="IB&amp;M-UET">
+            <option value="IET on campus">
+            <option value="Industrial and Manufacturing Engineering">
+            <option value="Institute of Environmental Engineering and Research">
+            <option value="Iqbal Hall">
+            <option value="Iqbal Hall Canteen">
+            <option value="IRIL (IoT Research &amp; Innovation Lab)">
+            <option value="Islamic Studies Department">
+            <option value="Jamia Masjid Usmania">
+            <option value="Junaid Jamshed Cricket Stadium">
+            <option value="Khadija Hall">
+            <option value="Lahore School Ghory Shah">
+            <option value="Lalazar">
+            <option value="Liaqat Book Depot and General Store">
+            <option value="Liaquat Hall">
+            <option value="Library">
+            <option value="Main Block">
+            <option value="Main Masjid">
+            <option value="Mechatronics Club">
+            <option value="Metallurgical Department">
+            <option value="Mining and Petroleum Department">
+            <option value="Muhammad Bin Qasim Hall">
+            <option value="Mumtaz Hall">
+            <option value="NCAI UET Lahore">
+            <option value="New Girls Hostel">
+            <option value="Petroleum and Gas Engineering Department">
+            <option value="Physics Department">
+            <option value="Project Director Office (Building &amp; Works Dept)">
+            <option value="PSSR Lab">
+            <option value="Q Hall Badminton Court">
+            <option value="Quaid-e-Azam Hall">
+            <option value="Research Center">
+            <option value="Shopping Center">
+            <option value="Sir Syed Hall">
+            <option value="Solar Park">
+            <option value="Sports Auditorium">
+            <option value="Sports Complex">
+            <option value="Staff Masjid">
+            <option value="Student Parking">
+            <option value="Student Service Center (SSC)">
+            <option value="Sultan Muhammad Ghaznavi Hall">
+            <option value="Sultan Muhammad Ghaznavi Hostel">
+            <option value="Tariq Hall">
+            <option value="TICK - Technology Incubation Center">
+            <option value="UET Academy">
+            <option value="UET Gate 3">
+            <option value="UET Gym">
+            <option value="UET Power House">
+            <option value="UET Station">
+            <option value="Umar Hall">
+            <option value="VC House">
+            <option value="VC Office">
+            <option value="Zohra Hall">
+            <option value="Zubair Hostel">
+        </datalist>
+
+        <!-- 1. ROUTE FINDER -->
+        <section class="card">
+            <h2>Find a route</h2>
+            <form id="searchForm">
+                <div class="row">
+                    <div class="field">
+                        <label for="from">From</label>
+                        <input type="text" id="from" name="from" list="places" placeholder="Start typing a place name..." required>
+                    </div>
+                    <div class="field">
+                        <label for="to">To</label>
+                        <input type="text" id="to" name="to" list="places" placeholder="Start typing a place name..." required>
+                    </div>
+                </div>
+                <div class="actions">
+                
+                    <button type="submit">Find route</button>
+                </div>
+
+                <p id="searchMsg" class="msg"></p>
+            </form>
+
+            
+         
+        </section>
+
+        <!-- 2. BLOCKED PATHS -->
+        <section class="card">
+            <h2>Blocked paths</h2>
+
+            <p class="hint">
+                Manage blocked connections and places.
+                Backend integration will come next.
+            </p>
+
+            <form id="blockEdgeForm">
+                <label>Block a connection</label>
+
+                <div class="row">
+                    <div class="field">
+                        <input type="text" id="blockA" list="places"
+                               placeholder="Place 1" required>
+                    </div>
+
+                    <div class="field">
+                        <input type="text" id="blockB" list="places"
+                               placeholder="Place 2" required>
+                    </div>
+
+                    <button type="submit" class="light">
+                        Block connection
+                    </button>
+                </div>
+            </form>
+
+            <form id="blockPlaceForm" class="spaced">
+                <label>Block a place</label>
+
+                <div class="row">
+                    <div class="field">
+                        <input type="text" id="blockPlace" list="places"
+                               placeholder="Place name" required>
+                    </div>
+
+                    <button type="submit" class="light">
+                        Block place
+                    </button>
+                </div>
+            </form>
+
+            <p id="blockMsg" class="msg"></p>
+
+            <ul id="blockedList" class="blocked"></ul>
+
+            <button type="button" id="clearBlockedBtn" class="light">
+                Clear all blocked items
+            </button>
+        </section>
+
+    </div>
+    <script src="js/data.js"></script>
+    <script src="js/search.js"></script>
+</body>
+</html>
