@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+  </Folder>
   <Project Path="CampusFlow.Agent/CampusFlow.Agent.csproj" />
   <Project Path="CampusFlow.Api/CampusFlow.Api.csproj" />
   <Project Path="CampusFlow.Core/CampusFlow.Core.csproj" />

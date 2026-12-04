@@ -24,13 +24,14 @@
         <section class="card">
 
             <a href="index.html">← Back to search</a>
-            
+
             <h2>Your Route</h2>
 
             <div id="route-summary">
                 <p>From: <span id="start-location"></span></p>
                 <p>To: <span id="end-location"></span></p>
             </div>
+            <div id="route-distance"></div>
             <div id="map">
                 Campus map will appear here.
             </div>
@@ -41,6 +42,29 @@
             </ol>
 
         </section>
+
+    </div>
+    <h2>Manage Blocked Connections</h2>
+
+    <div class="block-section">
+
+        <input type="text"
+               id="block-source"
+               placeholder="Enter first location">
+
+        <input type="text"
+               id="block-destination"
+               placeholder="Enter second location">
+
+        <button id="block-button">
+            Block Connection
+        </button>
+
+        <button id="unblock-button">
+            Unblock Connection
+        </button>
+
+        <p id="block-message"></p>
 
     </div>
     <script src="js/coordinates.js"></script>
