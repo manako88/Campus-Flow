@@ -1,5 +1,6 @@
 using CampusFlow.Core;
-
+using CampusFlow.Core.Resources;
+using CampusFlow.Core.Bookings;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,7 +16,15 @@ builder.Services.AddSingleton<Graph>(serviceProvider =>
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+builder.Services.AddSingleton<ResourceCatalog>(serviceProvider =>
+{
+    return ResourceData.CreateResources();
+});
+builder.Services.AddSingleton<BookingManager>();
+builder.Services.AddSingleton<BookingService>();
 var app = builder.Build();
+
+
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

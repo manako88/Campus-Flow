@@ -1,4 +1,6 @@
 ﻿using CampusFlow.Core;
+using CampusFlow.Core.Bookings;
+
 /*
 Graph testGraph = new Graph();
 
@@ -19,3 +21,4 @@ CampusMapData mapData = new CampusMapData();
 Graph graph = mapData.CreateMap();
 
 graph.DisplayGraph();
+

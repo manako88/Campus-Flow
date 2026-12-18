@@ -13,5 +13,7 @@ namespace CampusFlow.Core
         public double TotalDistance { get; set; }
 
         public bool Found { get; set; }
+
     }
+
 }
