@@ -42,4 +42,5 @@ public class BookingManager
         bookings.Remove(booking);
         return true;
     }
+   
 }

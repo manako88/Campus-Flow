@@ -1,4 +1,5 @@
-﻿using CampusFlow.Core.Bookings;
+﻿using CampusFlow.Api.DTOs;
+using CampusFlow.Core.Bookings;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CampusFlow.Api.Controllers;
@@ -13,19 +14,25 @@ public class BookingsController : ControllerBase
     {
         this.bookingService = bookingService;
     }
+
     [HttpPost]
-    public IActionResult BookResource(string resourceId, string studentId)
-    {
-        Booking? booking = bookingService.BookResource(resourceId, studentId);
+    [ProducesResponseType(typeof(BookingResponse), StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public IActionResult BookResource([FromBody] CreateBookingRequest request) { 
+        Booking? booking = bookingService.BookResource(
+            request.ResourceId,
+            request.StudentId);
 
         if (booking == null)
         {
             return BadRequest("Resource is unavailable or already booked.");
         }
 
-        return Ok(booking);
+        return CreatedAtAction(nameof(GetBookingById), new { id = booking.Id }, ToResponse(booking));
     }
     [HttpPut("{id}/cancel")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public IActionResult CancelBooking(int id)
     {
         bool cancelled = bookingService.CancelBooking(id);
@@ -38,9 +45,49 @@ public class BookingsController : ControllerBase
         return Ok("Booking cancelled successfully.");
     }
     [HttpGet]
+    [ProducesResponseType(typeof(List<BookingResponse>), StatusCodes.Status200OK)]
     public IActionResult GetAllBookings()
     {
-        return Ok(bookingService.GetAllBookings());
+        return Ok(bookingService.GetAllBookings().Select(ToResponse).ToList());
     }
+    [HttpGet("{id}")]
+    [ProducesResponseType(typeof(BookingResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public IActionResult GetBookingById(int id)
+    {
+        Booking? booking = bookingService.GetBookingById(id);
 
+        if (booking == null)
+        {
+            return NotFound("Booking not found.");
+        }
+
+        return Ok(ToResponse(booking));
+    }
+    [HttpDelete("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public IActionResult DeleteBooking(int id)
+    {
+        bool deleted = bookingService.DeleteBooking(id);
+
+        if (!deleted)
+        {
+            return NotFound("Booking not found.");
+        }
+
+        return NoContent();
+    }
+    private static BookingResponse ToResponse(Booking booking)
+    {
+        return new BookingResponse
+        {
+            Id = booking.Id,
+            ResourceId = booking.ResourceId,
+            StudentId = booking.StudentId,
+            StartTime = booking.StartTime,
+            ExpiryTime = booking.ExpiryTime,
+            Status = booking.Status
+        };
+    }
 }

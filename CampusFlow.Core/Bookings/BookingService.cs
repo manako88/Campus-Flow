@@ -30,9 +30,9 @@ public class BookingService
             ResourceId = resourceId,
             StudentId = studentId,
             StartTime = startTime,
-            ExpiryTime = startTime.AddSeconds(15),
+            ExpiryTime = startTime.AddMinutes(15),
             Status = BookingStatus.Active
-        };
+        }; 
     }
     private void ExpireOldBookings()
     {
@@ -104,6 +104,21 @@ public class BookingService
         {
             ExpireOldBookings();
             return bookingManager.GetAll();
+        }
+    }
+    public Booking? GetBookingById(int id)
+    {
+        lock (bookingLock)
+        {
+            ExpireOldBookings();
+            return bookingManager.GetById(id);
+        }
+    }
+    public bool DeleteBooking(int id)
+    {
+        lock (bookingLock)
+        {
+            return bookingManager.Remove(id);
         }
     }
 }
